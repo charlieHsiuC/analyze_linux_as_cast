@@ -1,0 +1,532 @@
+file,line,col,crate,source_type,target_type,documented,source,group,class,subclass,is_macro
+rust/kernel/alloc/layout.rs,32,26,kernel,isize,usize,FALSE,const ISIZE_MAX: usize = isize::MAX as usize;,primitive_integer,int_sign_change,usize_isize,False
+rust/kernel/alloc.rs,128,32,kernel,u32,i32,FALSE,if node < 0 || node >= bindings::MAX_NUMNODES as i32 {,ffi,ffi_int_alias,,False
+rust/kernel/alloc.rs,269,15,kernel,usize,*mut u8,FALSE,let ptr = layout.align() as *mut u8;,pointer,int_to_ptr,,False
+rust/kernel/bitmap.rs,49,20,kernel,*const [()],*const Bitmap,FALSE,        unsafe { &*(data as *const Bitmap) },pointer,ptr_element_reinterpret,,False
+rust/kernel/bitmap.rs,72,24,kernel,*mut [()],*mut Bitmap,FALSE,        unsafe { &mut *(data as *mut Bitmap) },pointer,ptr_element_reinterpret,,False
+rust/kernel/bitmap.rs,228,32,kernel,i32,usize,FALSE,pub const MAX_LEN: usize = i32::MAX as usize;,primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/bitmap.rs,231,39,kernel,u32,usize,FALSE,    pub const MAX_INLINE_LEN: usize = usize::BITS as usize;,primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/bitmap.rs,423,17,kernel,usize,u32,FALSE,"len as u32,",primitive_integer,int_platform_width,usize_to_u32,False
+rust/kernel/bitmap.rs,424,17,kernel,usize,u32,FALSE,"self.len() as u32,",primitive_integer,int_platform_width,usize_to_u32,False
+rust/kernel/block/mq/gen_disk.rs,34,33,kernel,usize,u32,FALSE,"logical_block_size: bindings::PAGE_SIZE as u32,",ffi,ffi_int_alias,,False
+rust/kernel/block/mq/gen_disk.rs,35,34,kernel,usize,u32,FALSE,"physical_block_size: bindings::PAGE_SIZE as u32,",ffi,ffi_int_alias,,False
+rust/kernel/block/mq/gen_disk.rs,56,20,kernel,usize,u32,FALSE,if !(512..=bindings::PAGE_SIZE as u32).contains(&size) || !size.is_power_of_two() {,ffi,ffi_int_alias,,False
+rust/kernel/block/mq/operations.rs,127,13,kernel,u32,u8,FALSE,            bindings::BLK_STS_OK as bindings::blk_status_t,ffi,ffi_int_alias,,False
+rust/kernel/block/mq/request.rs,138,17,kernel,u32,u8,FALSE,"                bindings::BLK_STS_OK as bindings::blk_status_t,",ffi,ffi_int_alias,,False
+rust/kernel/configfs.rs,566,25,kernel,usize,isize,FALSE,"            Ok(size) => size as isize,",primitive_integer,int_sign_change,usize_isize,False
+rust/kernel/configfs.rs,567,25,kernel,i32,isize,FALSE,"            Err(err) => err.to_errno() as isize,",primitive_integer,int_platform_width,int_platform_width_others,False
+rust/kernel/configfs.rs,604,23,kernel,usize,isize,FALSE,"            Ok(()) => size as isize,",primitive_integer,int_sign_change,usize_isize,False
+rust/kernel/configfs.rs,605,25,kernel,i32,isize,FALSE,"            Err(err) => err.to_errno() as isize,",primitive_integer,int_platform_width,int_platform_width_others,False
+rust/kernel/cpu.rs,58,23,kernel,i32,u32,FALSE,debug_assert!((id as u32) < nr_cpu_ids());,primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/cpu.rs,61,14,kernel,i32,u32,FALSE,Self(id as u32),primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/cpu.rs,66,22,kernel,i32,u32,FALSE,if id < 0 || id as u32 >= nr_cpu_ids() {,primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/cpu.rs,70,23,kernel,i32,u32,FALSE,Some(Self(id as u32)),primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/cpu.rs,84,29,kernel,i32,u32,FALSE,debug_assert!(id <= i32::MAX as u32);,primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/cpu.rs,127,9,kernel,u32,i32,FALSE,id.as_u32() as i32,primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/cpufreq.rs,38,33,kernel,u32,usize,FALSE,const CPUFREQ_NAME_LEN: usize = bindings::CPUFREQ_NAME_LEN as usize;,ffi,ffi_int_alias,,False
+rust/kernel/cpufreq.rs,371,28,kernel,usize,u32,FALSE,"frequency: freq.as_khz() as u32,",primitive_integer,int_platform_width,usize_to_u32,False
+rust/kernel/cpufreq.rs,477,25,kernel,u32,usize,FALSE,        Hertz::from_khz(self.as_ref().min as usize),primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/cpufreq.rs,483,33,kernel,usize,u32,FALSE,self.as_mut_ref().min = min.as_khz() as u32;,primitive_integer,int_platform_width,usize_to_u32,False
+rust/kernel/cpufreq.rs,490,25,kernel,u32,usize,FALSE,        Hertz::from_khz(self.as_ref().max as usize),primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/cpufreq.rs,496,33,kernel,usize,u32,FALSE,self.as_mut_ref().max = max.as_khz() as u32;,primitive_integer,int_platform_width,usize_to_u32,False
+rust/kernel/cpufreq.rs,503,25,kernel,u32,usize,FALSE,        Hertz::from_khz(self.as_ref().cur as usize),primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/cpufreq.rs,509,25,kernel,u32,usize,FALSE,        Hertz::from_khz(self.as_ref().suspend_freq as usize),primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/cpufreq.rs,515,42,kernel,usize,u32,FALSE,self.as_mut_ref().suspend_freq = freq.as_khz() as u32;,primitive_integer,int_platform_width,usize_to_u32,False
+rust/kernel/cpufreq.rs,592,46,kernel,usize,u32,FALSE,self.as_mut_ref().cpuinfo.min_freq = min_freq.as_khz() as u32;,primitive_integer,int_platform_width,usize_to_u32,False
+rust/kernel/cpufreq.rs,599,46,kernel,usize,u32,FALSE,self.as_mut_ref().cpuinfo.max_freq = max_freq.as_khz() as u32;,primitive_integer,int_platform_width,usize_to_u32,False
+rust/kernel/cpufreq.rs,1234,50,kernel,u32,usize,FALSE,            let index = unsafe { TableIndex::new(index as usize) };,primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/cpufreq.rs,1290,46,kernel,u32,usize,FALSE,        let index = unsafe { TableIndex::new(index as usize) };,primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/cpufreq.rs,1312,50,kernel,u32,usize,FALSE,            let index = unsafe { TableIndex::new(index as usize) };,primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/debugfs/file_ops.rs,149,55,kernel,*const u8,*mut c_void,FALSE,"    let mut reader = UserSlice::new(UserPtr::from_ptr(buf as *mut c_void), count).reader();",pointer,ptr_ffi_c_void,to_c_void_ptr,False
+rust/kernel/debugfs/file_ops.rs,152,16,kernel,i32,isize,FALSE,        return e.to_errno() as isize;,primitive_integer,int_platform_width,int_platform_width_others,False
+rust/kernel/debugfs/file_ops.rs,155,5,kernel,usize,isize,FALSE,    count as isize,primitive_integer,int_sign_change,usize_isize,False
+rust/kernel/debugfs/file_ops.rs,173,27,kernel,*mut c_void,*const T,FALSE,    let data = unsafe { &*(seq.private as *const T) };,pointer,ptr_ffi_c_void,from_c_void_ptr,False
+rust/kernel/debugfs/file_ops.rs,231,27,kernel,*mut c_void,*const T,FALSE,    let data = unsafe { &*((*file).private_data as *const T) };,pointer,ptr_ffi_c_void,from_c_void_ptr,False
+rust/kernel/debugfs/file_ops.rs,282,19,kernel,i32,isize,FALSE,"        Err(e) => e.to_errno() as isize,",primitive_integer,int_platform_width,int_platform_width_others,False
+rust/kernel/debugfs/file_ops.rs,336,19,kernel,i32,isize,FALSE,"        Err(e) => e.to_errno() as isize,",primitive_integer,int_platform_width,int_platform_width_others,False
+rust/kernel/debugfs/entry.rs,75,17,kernel,*const T,*mut c_void,FALSE,"                core::ptr::from_ref(data) as *mut c_void,",pointer,ptr_ffi_c_void,to_c_void_ptr,False
+rust/kernel/debugfs/entry.rs,128,17,kernel,*const T,*mut c_void,FALSE,"                core::ptr::from_ref(data) as *mut c_void,",pointer,ptr_ffi_c_void,to_c_void_ptr,False
+rust/kernel/device/property.rs,127,12,kernel,i32,usize,FALSE,        Ok(ret as usize),primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/device/property.rs,342,68,kernel,u32,usize,FALSE,"unsafe { core::slice::from_raw_parts(self.0.args.as_ptr(), self.0.nargs as usize) }",primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/device/property.rs,347,9,kernel,u32,usize,FALSE,self.0.nargs as usize,primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/device/property.rs,541,20,kernel,i32,usize,FALSE,                  Ok(ret as usize),primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/dma.rs,229,9,kernel,u32,usize,FALSE,self.0 as crate::ffi::c_ulong,ffi,ffi_int_alias,,False
+rust/kernel/dma.rs,1012,20,kernel,usize,i64,FALSE,*offset += count as i64;,primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/driver.rs,239,38,kernel,*mut <T as DriverLayout>::DriverType,*const Opaque<<T as DriverLayout>::DriverType>,FALSE,                let drv = unsafe { &*(ptr as *const Opaque<T::DriverType>) };,pointer,ptr_reinterpret,,False
+rust/kernel/drm/device.rs,202,21,kernel,usize,i32,FALSE,"num_ioctls: T::IOCTLS.len() as i32,",primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/drm/ioctl.rs,9,19,kernel,u8,u32,FALSE,const BASE: u32 = uapi::DRM_IOCTL_BASE as u32;,ffi,ffi_int_alias,,False
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,28,47,kernel,u32,i32,FALSE,super::Error::try_from_errno(-(crate::bindings::$err as i32)),ffi,ffi_int_alias,,True
+rust/kernel/error.rs,139,21,kernel,u32,i32,FALSE,if errno < -(bindings::MAX_ERRNO as i32) || errno >= 0 {,ffi,ffi_int_alias,,False
+rust/kernel/error.rs,173,36,kernel,i32,isize,FALSE,unsafe { bindings::ERR_PTR(self.0.get() as crate::ffi::c_long).cast() },ffi,ffi_int_alias,,False
+rust/kernel/error.rs,555,27,kernel,i32,i16,FALSE,"Err(e) => T::from(e.to_errno() as i16),",primitive_integer,int_truncating,,False
+rust/kernel/fs/file.rs,411,17,kernel,i32,u32,FALSE,"fd: fd as u32,",primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/gpu/buddy.rs,345,57,kernel,usize,u64,FALSE,"bindings::gpu_buddy_init(ptr, size, chunk_size.as_usize() as u64)",ffi,ffi_int_alias,,False
+rust/kernel/gpu/buddy.rs,474,25,kernel,usize,u64,FALSE,"min_block_size.as_usize() as u64,",primitive_integer,int_platform_width,usize_to_u64,False
+rust/kernel/gpu/buddy.rs,612,9,kernel,usize,u64,FALSE,(self.blocks.buddy.params.chunk_size.as_usize() as u64) << self.this.order(),primitive_integer,int_platform_width,usize_to_u64,False
+rust/kernel/io/mem.rs,267,31,kernel,*mut c_void,usize,FALSE,"        let io = MmioRaw::new(addr as usize, size)?;",pointer,ptr_ffi_c_void,from_c_void_ptr,False
+rust/kernel/io/mem.rs,290,36,kernel,usize,*mut c_void,FALSE,        unsafe { bindings::iounmap(self.io.addr() as *mut c_void) },pointer,ptr_ffi_c_void,to_c_void_ptr,False
+rust/kernel/io/resource.rs,119,17,kernel,usize,i32,FALSE,"flags.0 as c_int,",ffi,ffi_int_alias,,False
+rust/kernel/io/resource.rs,232,23,kernel,u32,u64,FALSE,build_assert!(value as u64 <= c_ulong::MAX as u64);,ffi,ffi_int_alias,,False
+rust/kernel/io/resource.rs,232,39,kernel,usize,u64,FALSE,build_assert!(value as u64 <= c_ulong::MAX as u64);,ffi,ffi_int_alias,,False
+rust/kernel/io/resource.rs,233,15,kernel,u32,usize,FALSE,        Flags(value as c_ulong),ffi,ffi_int_alias,,False
+rust/kernel/io.rs,736,45,kernel,usize,*const c_void,FALSE,                unsafe { bindings::$read_fn(address as *const c_void) },pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,741,53,kernel,usize,*mut c_void,FALSE,"                unsafe { bindings::$write_fn(value, address as *mut c_void) }",pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,736,45,kernel,usize,*const c_void,FALSE,                unsafe { bindings::$read_fn(address as *const c_void) },pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,741,53,kernel,usize,*mut c_void,FALSE,"                unsafe { bindings::$write_fn(value, address as *mut c_void) }",pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,736,45,kernel,usize,*const c_void,FALSE,                unsafe { bindings::$read_fn(address as *const c_void) },pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,741,53,kernel,usize,*mut c_void,FALSE,"                unsafe { bindings::$write_fn(value, address as *mut c_void) }",pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,736,45,kernel,usize,*const c_void,FALSE,                  unsafe { bindings::$read_fn(address as *const c_void) },pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,741,53,kernel,usize,*mut c_void,FALSE,"                  unsafe { bindings::$write_fn(value, address as *mut c_void) }",pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,736,45,kernel,usize,*const c_void,FALSE,                unsafe { bindings::$read_fn(address as *const c_void) },pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,741,53,kernel,usize,*mut c_void,FALSE,"                unsafe { bindings::$write_fn(value, address as *mut c_void) }",pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,736,45,kernel,usize,*const c_void,FALSE,                unsafe { bindings::$read_fn(address as *const c_void) },pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,741,53,kernel,usize,*mut c_void,FALSE,"                unsafe { bindings::$write_fn(value, address as *mut c_void) }",pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,736,45,kernel,usize,*const c_void,FALSE,                unsafe { bindings::$read_fn(address as *const c_void) },pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,741,53,kernel,usize,*mut c_void,FALSE,"                unsafe { bindings::$write_fn(value, address as *mut c_void) }",pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,736,45,kernel,usize,*const c_void,FALSE,                  unsafe { bindings::$read_fn(address as *const c_void) },pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/io.rs,741,53,kernel,usize,*mut c_void,FALSE,"                  unsafe { bindings::$write_fn(value, address as *mut c_void) }",pointer,ptr_ffi_c_void,to_c_void_ptr,True
+rust/kernel/ioctl.rs,17,27,kernel,u32,usize,FALSE,    build_assert!(size <= (uapi::_IOC_SIZEMASK as usize));,ffi,ffi_int_alias,,False
+rust/kernel/ioctl.rs,22,12,kernel,usize,u32,FALSE,| ((size as u32) << uapi::_IOC_SIZESHIFT),ffi,ffi_int_alias,,False
+rust/kernel/ioctl.rs,71,5,kernel,u32,usize,FALSE,    ((nr >> uapi::_IOC_SIZESHIFT) & uapi::_IOC_SIZEMASK) as usize,ffi,ffi_int_alias,,False
+rust/kernel/iommu/pgtable.rs,188,17,kernel,u32,i32,FALSE,"prot as i32,",primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/iommu/pgtable.rs,255,36,kernel,u32,u32,FALSE,const FORMAT: io_pgtable_fmt = bindings::io_pgtable_fmt_ARM_64_LPAE_S1 as io_pgtable_fmt;,ffi,ffi_int_alias,,False
+rust/kernel/iov.rs,132,34,kernel,*mut [u8],*mut [MaybeUninit<u8>],FALSE,let out = unsafe { &mut *(ptr::from_mut(out) as *mut [MaybeUninit<u8>]) };,pointer,ptr_element_reinterpret,,False
+rust/kernel/iov.rs,310,17,kernel,usize,i64,FALSE,*ppos = (pos + num_written) as i64;,primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/irq/flags.rs,102,23,kernel,u32,u64,FALSE,build_assert!(value as u64 <= c_ulong::MAX as u64);,ffi,ffi_int_alias,,False
+rust/kernel/irq/flags.rs,102,39,kernel,usize,u64,FALSE,build_assert!(value as u64 <= c_ulong::MAX as u64);,ffi,ffi_int_alias,,False
+rust/kernel/irq/flags.rs,103,14,kernel,u32,usize,FALSE,        Self(value as c_ulong),ffi,ffi_int_alias,,False
+rust/kernel/irq/request.rs,265,35,kernel,*mut c_void,*const Registration<T>,FALSE,    let registration = unsafe { &*(ptr as *const Registration<T>) };,pointer,ptr_ffi_c_void,from_c_void_ptr,False
+rust/kernel/irq/request.rs,270,5,kernel,IrqReturn,u32,FALSE,"    T::handle(&registration.handler, device) as c_uint",ffi,ffi_int_alias,,False
+rust/kernel/irq/request.rs,486,35,kernel,*mut c_void,*const ThreadedRegistration<T>,FALSE,    let registration = unsafe { &*(ptr as *const ThreadedRegistration<T>) };,pointer,ptr_ffi_c_void,from_c_void_ptr,False
+rust/kernel/irq/request.rs,491,5,kernel,ThreadedIrqReturn,u32,FALSE,"    T::handle(&registration.handler, device) as c_uint",ffi,ffi_int_alias,,False
+rust/kernel/irq/request.rs,499,35,kernel,*mut c_void,*const ThreadedRegistration<T>,FALSE,    let registration = unsafe { &*(ptr as *const ThreadedRegistration<T>) };,pointer,ptr_ffi_c_void,from_c_void_ptr,False
+rust/kernel/irq/request.rs,504,5,kernel,IrqReturn,u32,FALSE,"    T::handle_threaded(&registration.handler, device) as c_uint",ffi,ffi_int_alias,,False
+rust/kernel/jump_label.rs,73,5,kernel,bool,i32,FALSE,b as i32,fallback,bool_to_int,,False
+rust/kernel/miscdevice.rs,47,24,kernel,u32,i32,FALSE,        result.minor = bindings::MISC_DYNAMIC_MINOR as ffi::c_int;,ffi,ffi_int_alias,,False
+rust/kernel/miscdevice.rs,284,24,kernel,usize,isize,FALSE,"            Ok(res) => res as isize,",primitive_integer,int_sign_change,usize_isize,False
+rust/kernel/miscdevice.rs,285,25,kernel,i32,isize,FALSE,"            Err(err) => err.to_errno() as isize,",primitive_integer,int_platform_width,int_platform_width_others,False
+rust/kernel/miscdevice.rs,304,24,kernel,usize,isize,FALSE,"            Ok(res) => res as isize,",primitive_integer,int_sign_change,usize_isize,False
+rust/kernel/miscdevice.rs,305,25,kernel,i32,isize,FALSE,"            Err(err) => err.to_errno() as isize,",primitive_integer,int_platform_width,int_platform_width_others,False
+rust/kernel/miscdevice.rs,351,24,kernel,isize,isize,FALSE,"            Ok(ret) => ret as c_long,",ffi,ffi_int_alias,,False
+rust/kernel/miscdevice.rs,352,25,kernel,i32,isize,FALSE,"            Err(err) => err.to_errno() as c_long,",ffi,ffi_int_alias,,False
+rust/kernel/miscdevice.rs,376,24,kernel,isize,isize,FALSE,"            Ok(ret) => ret as c_long,",ffi,ffi_int_alias,,False
+rust/kernel/miscdevice.rs,377,25,kernel,i32,isize,FALSE,"            Err(err) => err.to_errno() as c_long,",ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,394,34,kernel,u32,usize,FALSE,    pub const NONE: vm_flags_t = bindings::VM_NONE as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,397,34,kernel,usize,usize,FALSE,    pub const READ: vm_flags_t = bindings::VM_READ as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,400,35,kernel,usize,usize,FALSE,    pub const WRITE: vm_flags_t = bindings::VM_WRITE as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,403,34,kernel,usize,usize,FALSE,    pub const EXEC: vm_flags_t = bindings::VM_EXEC as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,406,36,kernel,usize,usize,FALSE,    pub const SHARED: vm_flags_t = bindings::VM_SHARED as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,409,37,kernel,usize,usize,FALSE,    pub const MAYREAD: vm_flags_t = bindings::VM_MAYREAD as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,412,38,kernel,usize,usize,FALSE,    pub const MAYWRITE: vm_flags_t = bindings::VM_MAYWRITE as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,415,37,kernel,usize,usize,FALSE,    pub const MAYEXEC: vm_flags_t = bindings::VM_MAYEXEC as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,418,38,kernel,usize,usize,FALSE,    pub const MAYSHARE: vm_flags_t = bindings::VM_MAYSHARE as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,421,36,kernel,usize,usize,FALSE,    pub const PFNMAP: vm_flags_t = bindings::VM_PFNMAP as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,424,32,kernel,usize,usize,FALSE,    pub const IO: vm_flags_t = bindings::VM_IO as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,427,38,kernel,usize,usize,FALSE,    pub const DONTCOPY: vm_flags_t = bindings::VM_DONTCOPY as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,430,40,kernel,usize,usize,FALSE,    pub const DONTEXPAND: vm_flags_t = bindings::VM_DONTEXPAND as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,433,41,kernel,usize,usize,FALSE,    pub const LOCKONFAULT: vm_flags_t = bindings::VM_LOCKONFAULT as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,436,37,kernel,usize,usize,FALSE,    pub const ACCOUNT: vm_flags_t = bindings::VM_ACCOUNT as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,439,39,kernel,usize,usize,FALSE,    pub const NORESERVE: vm_flags_t = bindings::VM_NORESERVE as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,442,37,kernel,usize,usize,FALSE,    pub const HUGETLB: vm_flags_t = bindings::VM_HUGETLB as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,445,34,kernel,usize,usize,FALSE,    pub const SYNC: vm_flags_t = bindings::VM_SYNC as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,448,36,kernel,usize,usize,FALSE,pub const ARCH_1: vm_flags_t = bindings::VM_ARCH_1 as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,451,40,kernel,usize,usize,FALSE,    pub const WIPEONFORK: vm_flags_t = bindings::VM_WIPEONFORK as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,454,38,kernel,usize,usize,FALSE,    pub const DONTDUMP: vm_flags_t = bindings::VM_DONTDUMP as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,457,39,kernel,usize,usize,FALSE,    pub const SOFTDIRTY: vm_flags_t = bindings::VM_SOFTDIRTY as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,460,38,kernel,usize,usize,FALSE,    pub const MIXEDMAP: vm_flags_t = bindings::VM_MIXEDMAP as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,463,38,kernel,usize,usize,FALSE,    pub const HUGEPAGE: vm_flags_t = bindings::VM_HUGEPAGE as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,466,40,kernel,usize,usize,FALSE,    pub const NOHUGEPAGE: vm_flags_t = bindings::VM_NOHUGEPAGE as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/mm/virt.rs,469,39,kernel,usize,usize,FALSE,    pub const MERGEABLE: vm_flags_t = bindings::VM_MERGEABLE as vm_flags_t;,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,116,12,kernel,i32,u16,FALSE,Ok(ret as u16),primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/net/phy/reg.rs,135,12,kernel,i32,u16,FALSE,Ok(ret as u16),primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/net/phy/reg.rs,145,34,kernel,u32,u8,FALSE,pub const PMAPMD: Self = Mmd(uapi::MDIO_MMD_PMAPMD as u8);,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,147,31,kernel,u32,u8,FALSE,pub const WIS: Self = Mmd(uapi::MDIO_MMD_WIS as u8);,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,149,31,kernel,u32,u8,FALSE,pub const PCS: Self = Mmd(uapi::MDIO_MMD_PCS as u8);,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,151,33,kernel,u32,u8,FALSE,pub const PHYXS: Self = Mmd(uapi::MDIO_MMD_PHYXS as u8);,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,153,33,kernel,u32,u8,FALSE,pub const DTEXS: Self = Mmd(uapi::MDIO_MMD_DTEXS as u8);,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,155,30,kernel,u32,u8,FALSE,pub const TC: Self = Mmd(uapi::MDIO_MMD_TC as u8);,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,157,30,kernel,u32,u8,FALSE,pub const AN: Self = Mmd(uapi::MDIO_MMD_AN as u8);,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,171,35,kernel,u32,u8,FALSE,pub const C22_EXT: Self = Mmd(uapi::MDIO_MMD_C22EXT as u8);,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,173,33,kernel,u32,u8,FALSE,pub const VEND1: Self = Mmd(uapi::MDIO_MMD_VEND1 as u8);,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,175,33,kernel,u32,u8,FALSE,pub const VEND2: Self = Mmd(uapi::MDIO_MMD_VEND2 as u8);,ffi,ffi_int_alias,,False
+rust/kernel/net/phy/reg.rs,206,12,kernel,i32,u16,FALSE,Ok(ret as u16),primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/net/phy/reg.rs,224,12,kernel,i32,u16,FALSE,Ok(ret as u16),primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/net/phy.rs,166,36,kernel,u32,i32,FALSE,        unsafe { (*phydev).speed = speed as c_int };,ffi,ffi_int_alias,,False
+rust/kernel/net/phy.rs,179,37,kernel,u32,i32,FALSE,        unsafe { (*phydev).duplex = v as c_int };,ffi,ffi_int_alias,,False
+rust/kernel/net/phy.rs,200,33,kernel,i32,u16,FALSE,to_result(ret).map(|()| ret as u16),primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/net/phy.rs,455,31,kernel,i32,u8,FALSE,"T::write_mmd(dev, devnum as u8, regnum, val)?;",primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/net/phy.rs,674,71,kernel,usize,i32,FALSE,"bindings::phy_drivers_unregister(self.drivers[0].0.get(), self.drivers.len() as i32)",ffi,ffi_int_alias,,False
+rust/kernel/num/bounded.rs,986,34,kernel,u32,usize,FALSE,"              Self: AtLeastXBits<{ <$type as Integer>::BITS as usize }>,",primitive_integer,int_platform_width,u32_to_usize,True
+rust/kernel/num/bounded.rs,1062,42,kernel,u32,usize,FALSE,"              Bounded<T, N>: FitsInXBits<{ <$type as Integer>::BITS as usize }>,",primitive_integer,int_platform_width,u32_to_usize,True
+rust/kernel/of.rs,30,9,kernel,*const c_void,usize,FALSE,self.0.data as usize,pointer,ptr_ffi_c_void,from_c_void_ptr,False
+rust/kernel/opp.rs,465,62,kernel,usize,u32,FALSE,".map_or((ptr::null(), 0), |hw| (hw.as_ptr(), hw.len() as u32));",primitive_integer,int_platform_width,usize_to_u32,False
+rust/kernel/opp.rs,719,33,kernel,i32,u32,FALSE,to_result(ret).map(|()| ret as u32),primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/page.rs,28,31,kernel,u32,usize,FALSE,pub const PAGE_SHIFT: usize = bindings::PAGE_SHIFT as usize;,ffi,ffi_int_alias,,False
+rust/kernel/pci/id.rs,108,9,kernel,ClassMask,u32,FALSE,self as u32,fallback,enum_to_int,,False
+rust/kernel/pci/id.rs,138,49,kernel,u32,u16,FALSE,pub const $variant: Self = Self($binding as u16);,primitive_integer,int_truncating,,True
+rust/kernel/pci/io.rs,181,28,kernel,*mut c_void,usize,FALSE,"let ioptr: usize = unsafe { bindings::pci_iomap(pdev.as_raw(), num, 0) } as usize;",pointer,ptr_ffi_c_void,from_c_void_ptr,False
+rust/kernel/pci/io.rs,190,44,kernel,u64,usize,FALSE,"        let io = match MmioRaw::new(ioptr, len as usize) {",primitive_integer,int_platform_width,u64_to_usize,False
+rust/kernel/pci/io.rs,214,50,kernel,usize,*mut c_void,FALSE,"            bindings::pci_iounmap(pdev.as_raw(), ioptr as *mut c_void);",pointer,ptr_ffi_c_void,to_c_void_ptr,False
+rust/kernel/pci/irq.rs,111,56,kernel,i32,u32,FALSE,"Ok(unsafe { IrqRequest::new(self.dev.as_ref(), irq as u32) })",primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/pci/irq.rs,148,21,kernel,i32,u32,FALSE,let count = ret as u32;,primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/pci.rs,175,21,kernel,u16,u32,FALSE,"vendor: vendor.as_raw() as u32,",primitive_integer,int_widening,,False
+rust/kernel/pci.rs,215,21,kernel,u16,u32,FALSE,"vendor: vendor.as_raw() as u32,",primitive_integer,int_widening,,False
+rust/kernel/platform.rs,403,52,kernel,i32,u32,FALSE,"Ok(unsafe { IrqRequest::new(self.as_ref(), irq as u32) })",primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/platform.rs,417,52,kernel,i32,u32,FALSE,"Ok(unsafe { IrqRequest::new(self.as_ref(), irq as u32) })",primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/platform.rs,430,52,kernel,i32,u32,FALSE,"Ok(unsafe { IrqRequest::new(self.as_ref(), irq as u32) })",primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/platform.rs,446,52,kernel,i32,u32,FALSE,"Ok(unsafe { IrqRequest::new(self.as_ref(), irq as u32) })",primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/pwm.rs,255,31,kernel,u32,usize,FALSE,        build_assert!(size <= bindings::PWM_WFHWSIZE as usize);,ffi,ffi_int_alias,,False
+rust/kernel/pwm.rs,275,31,kernel,u32,usize,FALSE,        build_assert!(size <= bindings::PWM_WFHWSIZE as usize);,ffi,ffi_int_alias,,False
+rust/kernel/security.rs,84,9,kernel,u32,usize,FALSE,        self.ctx.len as usize,primitive_integer,int_platform_width,u32_to_usize,False
+rust/kernel/sizes.rs,124,29,kernel,usize,u128,FALSE,assert!((self::$name as u128) <= (<$first>::MAX as u128));,primitive_integer,int_widening,,True
+rust/kernel/sizes.rs,124,54,kernel,u32,u128,FALSE,assert!((self::$name as u128) <= (<$first>::MAX as u128));,primitive_integer,int_widening,,True
+rust/kernel/sizes.rs,124,29,kernel,usize,u128,FALSE,assert!((self::$name as u128) <= (<$first>::MAX as u128));,primitive_integer,int_widening,,True
+rust/kernel/sizes.rs,124,54,kernel,u64,u128,FALSE,assert!((self::$name as u128) <= (<$first>::MAX as u128));,primitive_integer,int_widening,,True
+rust/kernel/sizes.rs,124,29,kernel,usize,u128,FALSE,assert!((self::$name as u128) <= (<$first>::MAX as u128));,primitive_integer,int_widening,,True
+rust/kernel/sizes.rs,124,54,kernel,usize,u128,FALSE,assert!((self::$name as u128) <= (<$first>::MAX as u128));,primitive_integer,int_widening,,True
+rust/kernel/str.rs,54,20,kernel,*const [u8],*const BStr,FALSE,        unsafe { &*(core::ptr::from_ref(bytes) as *const BStr) },pointer,ptr_element_reinterpret,,False
+rust/kernel/str.rs,97,45,kernel,u8,char,FALSE,"0x20..=0x7e => f.write_char(b as char)?,",fallback,int_to_char,,False
+rust/kernel/str.rs,133,45,kernel,u8,char,FALSE,"0x20..=0x7e => f.write_char(b as char)?,",fallback,int_to_char,,False
+rust/kernel/str.rs,312,30,kernel,u8,char,FALSE,                f.write_char(c as char)?;,fallback,int_to_char,,False
+rust/kernel/str.rs,331,20,kernel,*mut CStr,*mut [u8],FALSE,unsafe { &mut *(core::ptr::from_mut(s) as *mut [u8]) },pointer,ptr_element_reinterpret,,False
+rust/kernel/str.rs,348,24,kernel,*mut [u8],*mut CStr,FALSE,        unsafe { &mut *(core::ptr::from_mut(bytes) as *mut CStr) },pointer,ptr_element_reinterpret,,False
+rust/kernel/str.rs,581,18,kernel,*mut u8,usize,FALSE,"            beg: pos as usize,",pointer,ptr_to_int,,False
+rust/kernel/str.rs,582,18,kernel,*mut u8,usize,FALSE,"            pos: pos as usize,",pointer,ptr_to_int,,False
+rust/kernel/str.rs,583,18,kernel,*mut u8,usize,FALSE,"            end: end as usize,",pointer,ptr_to_int,,False
+rust/kernel/str.rs,594,19,kernel,*mut u8,usize,FALSE,        let pos = buf as usize;,pointer,ptr_to_int,,False
+rust/kernel/str.rs,608,9,kernel,usize,*mut u8,FALSE,self.pos as *mut u8,pointer,int_to_ptr,,False
+rust/kernel/str.rs,632,21,kernel,usize,*mut u8,FALSE,"self.pos as *mut u8,",pointer,int_to_ptr,,False
+rust/kernel/sync/arc.rs,172,19,kernel,*const T,*const ArcInner<T>,FALSE,        let ptr = ptr as *const ArcInner<T>;,pointer,ptr_reinterpret,,False
+rust/kernel/sync/atomic/predefine.rs,112,9,kernel,isize,i64,FALSE,        rhs as isize_atomic_repr,primitive_integer,int_platform_width,int_platform_width_others,False
+rust/kernel/sync/atomic/predefine.rs,125,9,kernel,u32,i32,FALSE,rhs as i32,primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/sync/atomic/predefine.rs,138,9,kernel,u64,i64,FALSE,rhs as i64,primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/sync/atomic/predefine.rs,151,9,kernel,usize,i64,FALSE,        rhs as isize_atomic_repr,primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/sync/condvar.rs,194,16,kernel,isize,usize,FALSE,"        match (res as Jiffies, crate::current!().signal_pending()) {",primitive_integer,int_sign_change,usize_isize,False
+rust/kernel/task.rs,24,39,kernel,u32,i32,FALSE,pub const TASK_INTERRUPTIBLE: c_int = bindings::TASK_INTERRUPTIBLE as c_int;,ffi,ffi_int_alias,,False
+rust/kernel/task.rs,26,41,kernel,u32,i32,FALSE,pub const TASK_UNINTERRUPTIBLE: c_int = bindings::TASK_UNINTERRUPTIBLE as c_int;,ffi,ffi_int_alias,,False
+rust/kernel/task.rs,28,35,kernel,u32,i32,FALSE,pub const TASK_FREEZABLE: c_int = bindings::TASK_FREEZABLE as c_int;,ffi,ffi_int_alias,,False
+rust/kernel/task.rs,31,33,kernel,u32,u32,FALSE,pub const TASK_NORMAL: c_uint = bindings::TASK_NORMAL as c_uint;,ffi,ffi_int_alias,,False
+rust/kernel/time/delay.rs,33,49,kernel,i32,i64,FALSE,const MAX_DELTA: Delta = Delta::from_micros(i32::MAX as i64);,primitive_integer,int_widening,,False
+rust/kernel/time/delay.rs,47,26,kernel,i64,usize,FALSE,        bindings::fsleep(delta.as_micros_ceil() as c_ulong),ffi,ffi_int_alias,,False
+rust/kernel/time/delay.rs,64,56,kernel,u32,i64,FALSE,const MAX_UDELAY_DELTA: Delta = Delta::from_millis(bindings::MAX_UDELAY_MS as i64);,ffi,ffi_int_alias,,False
+rust/kernel/time/delay.rs,84,26,kernel,i64,usize,FALSE,        bindings::udelay(delta.as_micros_ceil() as c_ulong),ffi,ffi_int_alias,,False
+rust/kernel/time/hrtimer.rs,844,9,kernel,HrTimerRestart,u32,FALSE,        self as bindings::hrtimer_restart,ffi,ffi_int_alias,,False
+rust/kernel/time.rs,34,32,kernel,u32,i64,FALSE,pub const NSEC_PER_USEC: i64 = bindings::NSEC_PER_USEC as i64;,ffi,ffi_int_alias,,False
+rust/kernel/time.rs,37,32,kernel,u32,i64,FALSE,pub const NSEC_PER_MSEC: i64 = bindings::NSEC_PER_MSEC as i64;,ffi,ffi_int_alias,,False
+rust/kernel/time.rs,40,31,kernel,u32,i64,FALSE,pub const NSEC_PER_SEC: i64 = bindings::NSEC_PER_SEC as i64;,ffi,ffi_int_alias,,False
+rust/kernel/time.rs,97,37,kernel,u32,i32,FALSE,    const ID: bindings::clockid_t = bindings::CLOCK_MONOTONIC as bindings::clockid_t;,ffi,ffi_int_alias,,False
+rust/kernel/time.rs,124,37,kernel,u32,i32,FALSE,    const ID: bindings::clockid_t = bindings::CLOCK_REALTIME as bindings::clockid_t;,ffi,ffi_int_alias,,False
+rust/kernel/time.rs,144,37,kernel,u32,i32,FALSE,    const ID: bindings::clockid_t = bindings::CLOCK_BOOTTIME as bindings::clockid_t;,ffi,ffi_int_alias,,False
+rust/kernel/time.rs,168,37,kernel,u32,i32,FALSE,    const ID: bindings::clockid_t = bindings::CLOCK_TAI as bindings::clockid_t;,ffi,ffi_int_alias,,False
+rust/kernel/uaccess.rs,31,14,kernel,usize,*mut c_void,FALSE,        Self(addr as *mut c_void),pointer,ptr_ffi_c_void,to_c_void_ptr,False
+rust/kernel/uaccess.rs,289,34,kernel,*mut [u8],*mut [MaybeUninit<u8>],FALSE,let out = unsafe { &mut *(core::ptr::from_mut(out) as *mut [MaybeUninit<u8>]) };,pointer,ptr_element_reinterpret,,False
+rust/kernel/uaccess.rs,330,20,kernel,usize,i64,FALSE,*offset += read as i64;,primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/uaccess.rs,399,38,kernel,*mut [u8],*mut [MaybeUninit<u8>],FALSE,let mut dst = unsafe { &mut *(core::ptr::from_mut(buf) as *mut [MaybeUninit<u8>]) };,pointer,ptr_element_reinterpret,,False
+rust/kernel/uaccess.rs,592,20,kernel,usize,i64,FALSE,*offset += written as i64;,primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/uaccess.rs,655,38,kernel,isize,i32,FALSE,return Err(Error::from_errno(res as i32));,primitive_integer,int_platform_width,int_platform_width_others,False
+rust/kernel/uaccess.rs,663,8,kernel,isize,usize,FALSE,    Ok(res as usize),primitive_integer,int_sign_change,usize_isize,False
+rust/kernel/usb.rs,130,26,kernel,u32,u16,FALSE,"match_flags: bindings::USB_DEVICE_ID_MATCH_DEVICE as u16,",ffi,ffi_int_alias,,False
+rust/kernel/usb.rs,141,26,kernel,u32,u16,FALSE,"match_flags: bindings::USB_DEVICE_ID_MATCH_DEVICE_AND_VERSION as u16,",ffi,ffi_int_alias,,False
+rust/kernel/usb.rs,154,26,kernel,u32,u16,FALSE,"match_flags: bindings::USB_DEVICE_ID_MATCH_DEV_INFO as u16,",ffi,ffi_int_alias,,False
+rust/kernel/usb.rs,166,26,kernel,u32,u16,FALSE,"match_flags: bindings::USB_DEVICE_ID_MATCH_INT_INFO as u16,",ffi,ffi_int_alias,,False
+rust/kernel/usb.rs,178,26,kernel,u32,u16,FALSE,              match_flags: (bindings::USB_DEVICE_ID_MATCH_DEVICE,primitive_integer,int_truncating,,False
+rust/kernel/usb.rs,191,26,kernel,u32,u16,FALSE,              match_flags: (bindings::USB_DEVICE_ID_MATCH_DEVICE,primitive_integer,int_truncating,,False
+rust/kernel/usb.rs,204,26,kernel,u32,u16,FALSE,              match_flags: (bindings::USB_DEVICE_ID_MATCH_DEVICE,primitive_integer,int_truncating,,False
+rust/kernel/usb.rs,223,26,kernel,u32,u16,FALSE,              match_flags: (bindings::USB_DEVICE_ID_MATCH_INT_INFO,primitive_integer,int_truncating,,False
+rust/kernel/workqueue.rs,293,21,kernel,u32,i32,FALSE,"                    bindings::wq_misc_consts_WORK_CPU_UNBOUND as ffi::c_int,",ffi,ffi_int_alias,,False
+rust/kernel/workqueue.rs,328,21,kernel,u32,i32,FALSE,"                    bindings::wq_misc_consts_WORK_CPU_UNBOUND as ffi::c_int,",ffi,ffi_int_alias,,False
+drivers/android/binder/allocation.rs,387,46,drivers/android,u64,u64,FALSE,newobj.__bindgen_anon_1.binder = ptr as _;,fallback,as_underscore,,False
+drivers/android/binder/allocation.rs,388,29,drivers/android,u64,u64,FALSE,            newobj.cookie = cookie as _;,fallback,as_underscore,,False
+drivers/android/binder/deferred_close.rs,148,45,drivers/android,*mut files_struct,*mut c_void,FALSE,"        unsafe { bindings::filp_close(file, (*current).files as bindings::fl_owner_t) };",pointer,ptr_ffi_c_void,to_c_void_ptr,False
+drivers/android/binder/defs.rs,149,31,drivers/android,u32,i32,FALSE,"            protocol_version: BINDER_CURRENT_PROTOCOL_VERSION as _,",fallback,as_underscore,,False
+drivers/android/binder/defs.rs,168,19,drivers/android,*mut binder_transaction_data,*mut BinderTransactionData,FALSE,              &mut *(&mut self.transaction_data as *mut uapi::binder_transaction_data,pointer,ptr_reinterpret,,False
+drivers/android/binder/defs.rs,168,20,drivers/android,&mut binder_transaction_data,*mut binder_transaction_data,FALSE,            &mut *(&mut self.transaction_data as *mut uapi::binder_transaction_data,pointer,ref_to_ptr,,False
+drivers/android/binder/node/wrapper.rs,24,32,drivers/android,ListArc<DTRWrap<NodeWrapper>>,ListArc<DTRWrap<dyn DeliverToRead>>,FALSE,"            Ok(initialized) => ListArc::from(initialized) as _,",fallback,as_underscore,,False
+drivers/android/binder/node.rs,324,9,drivers/android,*const Node,usize,FALSE,        self as *const Node as usize,pointer,ptr_to_int,,False
+drivers/android/binder/node.rs,324,9,drivers/android,&Node,*const Node,FALSE,        self as *const Node as usize,pointer,ref_to_ptr,,False
+drivers/android/binder/node.rs,467,36,drivers/android,ListArc<DTRWrap<Node>>,ListArc<DTRWrap<dyn DeliverToRead>>,FALSE,"            Ok(Some(node)) => Some(node as _),",fallback,as_underscore,,False
+drivers/android/binder/node.rs,492,28,drivers/android,usize,u32,FALSE,        out.strong_count = inner.strong.count as _;,fallback,as_underscore,,False
+drivers/android/binder/node.rs,493,26,drivers/android,usize,u32,FALSE,        out.weak_count = inner.weak.count as _;,fallback,as_underscore,,False
+drivers/android/binder/node.rs,501,19,drivers/android,u64,u64,FALSE,        out.ptr = self.ptr as _;,fallback,as_underscore,,False
+drivers/android/binder/node.rs,502,22,drivers/android,u64,u64,FALSE,        out.cookie = self.cookie as _;,fallback,as_underscore,,False
+drivers/android/binder/page_range.rs,299,61,drivers/android,u32,usize,FALSE,"let num_bytes = usize::min(vma.end() - vma.start(), bindings::SZ_4M as usize);",ffi,ffi_int_alias,,False
+drivers/android/binder/page_range.rs,315,28,drivers/android,&ShrinkablePageRange,*const ShrinkablePageRange,FALSE,            let self_ptr = self as *const ShrinkablePageRange;,pointer,ref_to_ptr,,False
+drivers/android/binder/page_range.rs,574,31,drivers/android,*mut T,*mut u8,FALSE,let obj_ptr = (out.as_mut_ptr() as *mut u8).add(out_offset);,pointer,ptr_reinterpret,,False
+drivers/android/binder/page_range.rs,596,31,drivers/android,*const T,*const u8,FALSE,let obj_ptr = (obj as *const T as *const u8).add(obj_offset);,pointer,ptr_reinterpret,,False
+drivers/android/binder/page_range.rs,596,32,drivers/android,&T,*const T,FALSE,let obj_ptr = (obj as *const T as *const u8).add(obj_offset);,pointer,ref_to_ptr,,False
+drivers/android/binder/page_range.rs,747,22,drivers/android,isize,usize,FALSE,        page_index = unsafe { info.offset_from(inner.pages) } as usize;,primitive_integer,int_sign_change,usize_isize,False
+drivers/android/binder/freeze.rs,130,36,drivers/android,bool,u32,FALSE,state_info.is_frozen = is_frozen as u32;,fallback,bool_to_int,,False
+drivers/android/binder/process.rs,262,29,drivers/android,ListArc<DTRWrap<Node>>,ListArc<DTRWrap<dyn DeliverToRead>>,FALSE,"                .map(|node| node as _),",fallback,as_underscore,,False
+drivers/android/binder/process.rs,744,51,drivers/android,u32,u32,FALSE,"        let node_ref = self.get_node(ptr, cookie, flags as _, true, thread)?;",fallback,as_underscore,,False
+drivers/android/binder/process.rs,962,51,drivers/android,u32,usize,FALSE,                refs.handle_is_present.release_id(handle as usize);,primitive_integer,int_platform_width,u32_to_usize,False
+drivers/android/binder/process.rs,1116,56,drivers/android,u32,usize,FALSE,"let size = usize::min(vma.end() - vma.start(), bindings::SZ_4M as usize);",ffi,ffi_int_alias,,False
+drivers/android/binder/process.rs,1525,35,drivers/android,u32,i32,FALSE,            if proc.task.pid() == info.pid as _ {,fallback,as_underscore,,False
+drivers/android/binder/process.rs,1529,36,drivers/android,bool,u32,FALSE,info.async_recv |= inner.async_recv as u32;,fallback,bool_to_int,,False
+drivers/android/binder/process.rs,1530,35,drivers/android,bool,u32,FALSE,info.sync_recv |= inner.sync_recv as u32;,fallback,bool_to_int,,False
+drivers/android/binder/process.rs,1531,35,drivers/android,bool,u32,FALSE,info.sync_recv |= (txns_pending as u32) << 1;,fallback,bool_to_int,,False
+drivers/android/binder/process.rs,1553,44,drivers/android,u32,i32,FALSE,for proc in ctx.get_procs_with_pid(info.pid as i32)? {,primitive_integer,int_sign_change,int_unsign_to_sign,False
+drivers/android/binder/stats.rs,11,25,drivers/android,u32,usize,FALSE,const BC_COUNT: usize = _IOC_NR(BC_REPLY_SG) as usize + 1;,primitive_integer,int_platform_width,u32_to_usize,False
+drivers/android/binder/stats.rs,12,25,drivers/android,u32,usize,FALSE,const BR_COUNT: usize = _IOC_NR(BR_TRANSACTION_PENDING_FROZEN) as usize + 1;,primitive_integer,int_platform_width,u32_to_usize,False
+drivers/android/binder/stats.rs,33,19,drivers/android,u32,usize,FALSE,        let idx = _IOC_NR(bc) as usize;,primitive_integer,int_platform_width,u32_to_usize,False
+drivers/android/binder/stats.rs,40,19,drivers/android,u32,usize,FALSE,        let idx = _IOC_NR(br) as usize;,primitive_integer,int_platform_width,u32_to_usize,False
+drivers/android/binder/thread.rs,669,27,drivers/android,u64,u64,FALSE,let ptr = unsafe { obj.__bindgen_anon_1.binder } as _;,fallback,as_underscore,,False
+drivers/android/binder/thread.rs,670,30,drivers/android,u64,u64,FALSE,                let cookie = obj.cookie as _;,fallback,as_underscore,,False
+drivers/android/binder/thread.rs,671,29,drivers/android,u32,u32,FALSE,                let flags = obj.flags as _;,fallback,as_underscore,,False
+drivers/android/binder/thread.rs,682,30,drivers/android,u32,u32,FALSE,let handle = unsafe { obj.__bindgen_anon_1.handle } as _;,fallback,as_underscore,,False
+drivers/android/binder/thread.rs,739,39,drivers/android,u64,usize,FALSE,"                        sender_uaddr: obj.buffer as _,",fallback,as_underscore,,False
+drivers/android/binder/thread.rs,747,48,drivers/android,usize,u64,FALSE,let buffer_ptr_in_user_space = (view.alloc.ptr + alloc_offset) as u64;,primitive_integer,int_platform_width,usize_to_u64,False
+drivers/android/binder/thread.rs,846,51,drivers/android,usize,usize,FALSE,"                UserSlice::new(UserPtr::from_addr(fda_uaddr as _), fds_len)",fallback,as_underscore,,False
+drivers/android/binder/thread.rs,1218,44,drivers/android,u64,usize,FALSE,        info.data_ptr = UserPtr::from_addr(trd_data_ptr.buffer as usize);,primitive_integer,int_platform_width,u64_to_usize,False
+drivers/android/binder/thread.rs,1219,26,drivers/android,u64,usize,FALSE,        info.data_size = td.transaction_data.data_size as usize;,primitive_integer,int_platform_width,u64_to_usize,False
+drivers/android/binder/thread.rs,1220,47,drivers/android,u64,usize,FALSE,        info.offsets_ptr = UserPtr::from_addr(trd_data_ptr.offsets as usize);,primitive_integer,int_platform_width,u64_to_usize,False
+drivers/android/binder/thread.rs,1221,29,drivers/android,u64,usize,FALSE,        info.offsets_size = td.transaction_data.offsets_size as usize;,primitive_integer,int_platform_width,u64_to_usize,False
+drivers/android/binder/thread.rs,1222,29,drivers/android,u64,usize,FALSE,        info.buffers_size = td.buffers_size as usize;,primitive_integer,int_platform_width,u64_to_usize,False
+drivers/android/binder/thread.rs,1368,47,drivers/android,u64,usize,FALSE,"            UserSlice::new(UserPtr::from_addr(write_start as _), write_len as _).reader();",fallback,as_underscore,,False
+drivers/android/binder/thread.rs,1368,66,drivers/android,u64,usize,FALSE,"            UserSlice::new(UserPtr::from_addr(write_start as _), write_len as _).reader();",fallback,as_underscore,,False
+drivers/android/binder/thread.rs,1429,35,drivers/android,usize,u64,FALSE,req.write_consumed += (before - reader.len()) as u64;,primitive_integer,int_platform_width,usize_to_u64,False
+drivers/android/binder/thread.rs,1439,47,drivers/android,u64,usize,FALSE,"            UserSlice::new(UserPtr::from_addr(read_start as _), read_len as _).writer(),",fallback,as_underscore,,False
+drivers/android/binder/thread.rs,1439,65,drivers/android,u64,usize,FALSE,"            UserSlice::new(UserPtr::from_addr(read_start as _), read_len as _).writer(),",fallback,as_underscore,,False
+drivers/android/binder/thread.rs,1499,41,drivers/android,usize,u64,FALSE,req.read_consumed += read_len - writer.len() as u64;,primitive_integer,int_platform_width,usize_to_u64,False
+drivers/android/binder/thread.rs,1504,51,drivers/android,u64,usize,FALSE,"                UserSlice::new(UserPtr::from_addr(req.read_buffer as _), req.read_size as _)",fallback,as_underscore,,False
+drivers/android/binder/thread.rs,1504,74,drivers/android,u64,usize,FALSE,"                UserSlice::new(UserPtr::from_addr(req.read_buffer as _), req.read_size as _)",fallback,as_underscore,,False
+drivers/android/binder/trace.rs,29,5,drivers/android,*const Transaction,*mut c_void,FALSE,    t as *const Transaction as rust_binder_transaction,pointer,ptr_ffi_c_void,to_c_void_ptr,False
+drivers/android/binder/trace.rs,29,5,drivers/android,&Transaction,*const Transaction,FALSE,    t as *const Transaction as rust_binder_transaction,pointer,ref_to_ptr,,False
+drivers/android/binder/trace.rs,43,32,drivers/android,usize,usize,FALSE,"    unsafe { binder_ioctl(cmd, arg as c_ulong) }",ffi,ffi_int_alias,,False
+drivers/android/binder/trace.rs,88,41,drivers/android,usize,i32,FALSE,"    unsafe { binder_transaction_fd_send(t_debug_id as c_int, fd as c_int, offset) }",ffi,ffi_int_alias,,False
+drivers/android/binder/trace.rs,88,62,drivers/android,u32,i32,FALSE,"    unsafe { binder_transaction_fd_send(t_debug_id as c_int, fd as c_int, offset) }",ffi,ffi_int_alias,,False
+drivers/android/binder/trace.rs,93,41,drivers/android,usize,i32,FALSE,"    unsafe { binder_transaction_fd_recv(t_debug_id as c_int, fd as c_int, offset) }",ffi,ffi_int_alias,,False
+drivers/android/binder/trace.rs,93,62,drivers/android,u32,i32,FALSE,"    unsafe { binder_transaction_fd_recv(t_debug_id as c_int, fd as c_int, offset) }",ffi,ffi_int_alias,,False
+drivers/android/binder/transaction.rs,414,29,drivers/android,u64,u64,FALSE,            tr.target.ptr = ptr as _;,fallback,as_underscore,,False
+drivers/android/binder/transaction.rs,415,25,drivers/android,u64,u64,FALSE,            tr.cookie = cookie as _;,fallback,as_underscore,,False
+drivers/android/binder/transaction.rs,419,24,drivers/android,usize,u64,FALSE,        tr.data_size = self.data_size as _;,fallback,as_underscore,,False
+drivers/android/binder/transaction.rs,420,30,drivers/android,usize,u64,FALSE,        tr.data.ptr.buffer = self.data_address as _;,fallback,as_underscore,,False
+drivers/android/binder/transaction.rs,421,27,drivers/android,usize,u64,FALSE,        tr.offsets_size = self.offsets_size as _;,fallback,as_underscore,,False
+drivers/android/binder/transaction.rs,423,35,drivers/android,usize,u64,FALSE,            tr.data.ptr.offsets = (self.data_address + ptr_align(self.data_size).unwrap()) as _;,fallback,as_underscore,,False
+drivers/android/binder/transaction.rs,442,29,drivers/android,usize,u64,FALSE,tr_sec.secctx = (self.data_address + off) as u64;,primitive_integer,int_platform_width,usize_to_u64,False
+drivers/android/binder/rust_binder_main.rs,369,18,drivers/android,*mut c_void,*const binder_device,FALSE,    let device = unsafe { (*inode).i_private } as *const binderfs::binder_device;,pointer,ptr_ffi_c_void,from_c_void_ptr,False
+drivers/android/binder/rust_binder_main.rs,420,67,drivers/android,u32,u32,FALSE,"    match Process::ioctl(f, unsafe { File::from_raw_file(file) }, cmd as _, arg as _) {",fallback,as_underscore,,False
+drivers/android/binder/rust_binder_main.rs,420,77,drivers/android,usize,usize,FALSE,"    match Process::ioctl(f, unsafe { File::from_raw_file(file) }, cmd as _, arg as _) {",fallback,as_underscore,,False
+drivers/android/binder/rust_binder_main.rs,422,21,drivers/android,i32,isize,FALSE,"        Err(err) => err.to_errno() as isize,",primitive_integer,int_platform_width,int_platform_width_others,False
+drivers/android/binder/rust_binder_main.rs,514,15,drivers/android,usize,i32,FALSE,    let pid = (unsafe { (*ptr).private }) as usize as Pid;,primitive_integer,int_sign_change,int_unsign_to_sign,False
+drivers/android/binder/rust_binder_main.rs,514,15,drivers/android,*mut c_void,usize,FALSE,    let pid = (unsafe { (*ptr).private }) as usize as Pid;,pointer,ptr_ffi_c_void,from_c_void_ptr,False
+drivers/cpufreq/rcpufreq_dt.rs,119,38,drivers/cpufreq,usize,u32,FALSE,let mut transition_latency = opp_table.max_transition_latency_ns() as u32;,primitive_integer,int_platform_width,usize_to_u32,False
+drivers/gpu/drm/drm_panic_qr.rs,218,9,drivers/gpu,usize,u8,FALSE,(self.0 as u8) * 4 + 17,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,230,9,drivers/gpu,u8,usize,FALSE,VPARAM[self.0 - 1].1 as usize,primitive_integer,int_widening,,False
+drivers/gpu/drm/drm_panic_qr.rs,234,9,drivers/gpu,u8,usize,FALSE,VPARAM[self.0 - 1].2 as usize,primitive_integer,int_widening,,False
+drivers/gpu/drm/drm_panic_qr.rs,238,9,drivers/gpu,u8,usize,FALSE,VPARAM[self.0 - 1].3 as usize,primitive_integer,int_widening,,False
+drivers/gpu/drm/drm_panic_qr.rs,348,13,drivers/gpu,usize,u16,FALSE,"self.character_count() as u16,",primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,411,32,drivers/gpu,u64,u8,FALSE,self.decimals[i] = (chunk % 10) as u8;,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,521,39,drivers/gpu,u16,u8,FALSE,self.data[byte_off] = (number << (8 - b)) as u8;,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,524,39,drivers/gpu,u16,u8,FALSE,self.data[byte_off] = (number >> (b - 8)) as u8;,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,525,43,drivers/gpu,u16,u8,FALSE,self.data[byte_off + 1] = (number << (16 - b)) as u8;,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,528,40,drivers/gpu,u16,u8,FALSE,self.data[byte_off] |= (number << (8 - b)) as u8;,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,531,40,drivers/gpu,u16,u8,FALSE,self.data[byte_off] |= (number >> (b - 8)) as u8;,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,532,43,drivers/gpu,u16,u8,FALSE,self.data[byte_off + 1] = (number << (16 - b)) as u8;,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,535,40,drivers/gpu,u16,u8,FALSE,self.data[byte_off] |= (number >> (b - 8)) as u8;,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,536,43,drivers/gpu,u16,u8,FALSE,self.data[byte_off + 1] = (number >> (b - 16)) as u8;,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,537,43,drivers/gpu,u16,u8,FALSE,self.data[byte_off + 2] = (number << (24 - b)) as u8;,primitive_integer,int_truncating,,False
+drivers/gpu/drm/drm_panic_qr.rs,566,30,drivers/gpu,u8,usize,FALSE,            let lead_coeff = tmp[i] as usize;,primitive_integer,int_widening,,False
+drivers/gpu/drm/drm_panic_qr.rs,688,19,drivers/gpu,u8,usize,FALSE,let off = y as usize * self.stride as usize + x as usize / 8;,primitive_integer,int_widening,,False
+drivers/gpu/drm/drm_panic_qr.rs,688,32,drivers/gpu,u8,usize,FALSE,let off = y as usize * self.stride as usize + x as usize / 8;,primitive_integer,int_widening,,False
+drivers/gpu/drm/drm_panic_qr.rs,688,55,drivers/gpu,u8,usize,FALSE,let off = y as usize * self.stride as usize + x as usize / 8;,primitive_integer,int_widening,,False
+drivers/gpu/drm/drm_panic_qr.rs,696,19,drivers/gpu,u8,usize,FALSE,let off = y as usize * self.stride as usize + x as usize / 8;,primitive_integer,int_widening,,False
+drivers/gpu/drm/drm_panic_qr.rs,696,32,drivers/gpu,u8,usize,FALSE,let off = y as usize * self.stride as usize + x as usize / 8;,primitive_integer,int_widening,,False
+drivers/gpu/drm/drm_panic_qr.rs,696,55,drivers/gpu,u8,usize,FALSE,let off = y as usize * self.stride as usize + x as usize / 8;,primitive_integer,int_widening,,False
+drivers/gpu/drm/drm_panic_qr.rs,1002,28,drivers/gpu,u8,usize,FALSE,    let max_data = Version(version as usize).max_data();,primitive_integer,int_widening,,False
+drivers/gpu/drm/nova/file.rs,34,27,drivers/gpu,u64,u32,FALSE,let value = match getparam.param as u32 {,primitive_integer,int_truncating,,False
+drivers/gpu/drm/tyr/file.rs,38,37,drivers/gpu,usize,u32,FALSE,devquery.size = core::mem::size_of_val(&ddev.gpu_info) as u32;,primitive_integer,int_platform_width,usize_to_u32,False
+drivers/gpu/drm/tyr/file.rs,47,44,drivers/gpu,u64,usize,FALSE,"                        UserPtr::from_addr(devquery.pointer as usize),",primitive_integer,int_platform_width,u64_to_usize,False
+drivers/gpu/drm/tyr/file.rs,48,25,drivers/gpu,u32,usize,FALSE,"                        devquery.size as usize,",primitive_integer,int_platform_width,u32_to_usize,False
+drivers/gpu/drm/tyr/regs.rs,254,13,drivers/gpu,GpuCommand,u8,FALSE,(cmd as u8).into(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,282,30,drivers/gpu,ResetMode,u32,FALSE,Bounded::try_new(mode as u32).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,316,30,drivers/gpu,FlushMode,u32,FALSE,Bounded::try_new(mode as u32).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,433,13,drivers/gpu,ExceptionType,u8,FALSE,(exc as u8).into(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,464,30,drivers/gpu,AccessType,u32,FALSE,Bounded::try_new(access as u32).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,747,19,drivers/gpu,u32,u8,FALSE,"AceLite = uapi::drm_panthor_gpu_coherency_DRM_PANTHOR_GPU_COHERENCY_ACE_LITE as u8,",ffi,ffi_int_alias,,False
+drivers/gpu/drm/tyr/regs.rs,749,15,drivers/gpu,u32,u8,FALSE,"Ace = uapi::drm_panthor_gpu_coherency_DRM_PANTHOR_GPU_COHERENCY_ACE as u8,",ffi,ffi_int_alias,,False
+drivers/gpu/drm/tyr/regs.rs,751,16,drivers/gpu,u32,u8,FALSE,"None = uapi::drm_panthor_gpu_coherency_DRM_PANTHOR_GPU_COHERENCY_NONE as u8,",ffi,ffi_int_alias,,False
+drivers/gpu/drm/tyr/regs.rs,769,13,drivers/gpu,CoherencyMode,u8,FALSE,(mode as u8).into(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,809,30,drivers/gpu,McuControlMode,u32,FALSE,Bounded::try_new(mode as u32).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,850,30,drivers/gpu,McuStatus,u32,FALSE,Bounded::try_new(status as u32).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,1032,34,drivers/gpu,AllocPolicySelect,u8,FALSE,Bounded::try_new(val as u8).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,1077,34,drivers/gpu,Coherency,u8,FALSE,Bounded::try_new(val as u8).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,1108,34,drivers/gpu,MemoryType,u8,FALSE,Bounded::try_new(val as u8).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,1135,35,drivers/gpu,u64,u8,FALSE,Ok(Self::from_raw(val.get() as u8)),primitive_integer,int_truncating,,False
+drivers/gpu/drm/tyr/regs.rs,1228,17,drivers/gpu,MmuCommand,u8,FALSE,(cmd as u8).into(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,1323,17,drivers/gpu,MmuExceptionType,u8,FALSE,(exc as u8).into(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,1355,34,drivers/gpu,MmuAccessType,u32,FALSE,Bounded::try_new(access as u32).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,1420,34,drivers/gpu,AddressSpaceMode,u64,FALSE,Bounded::try_new(mode as u64).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,1517,34,drivers/gpu,InaBits,u64,FALSE,Bounded::try_new(bits as u64).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,1548,34,drivers/gpu,PtwMemattr,u64,FALSE,Bounded::try_new(attr as u64).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/drm/tyr/regs.rs,1580,34,drivers/gpu,PtwShareability,u64,FALSE,Bounded::try_new(sh as u64).unwrap(),fallback,enum_to_int,,False
+drivers/gpu/nova-core/falcon/hal.rs,82,13,drivers/gpu,"Box<Tu102<E>, Kmalloc>","Box<dyn FalconHal<E>, Kmalloc>",FALSE,"KBox::new(tu102::Tu102::<E>::new(), GFP_KERNEL)? as KBox<dyn FalconHal<E>>",fallback,others,,False
+drivers/gpu/nova-core/falcon/hal.rs,86,13,drivers/gpu,"Box<Tu102<E>, Kmalloc>","Box<dyn FalconHal<E>, Kmalloc>",FALSE,"KBox::new(tu102::Tu102::<E>::new(), GFP_KERNEL)? as KBox<dyn FalconHal<E>>",fallback,others,,False
+drivers/gpu/nova-core/falcon/hal.rs,93,13,drivers/gpu,"Box<Ga102<E>, Kmalloc>","Box<dyn FalconHal<E>, Kmalloc>",FALSE,"KBox::new(ga102::Ga102::<E>::new(), GFP_KERNEL)? as KBox<dyn FalconHal<E>>",fallback,others,,False
+drivers/gpu/nova-core/firmware/booter.rs,117,21,drivers/gpu,&[u8; 0],&[u8],FALSE,"None => (&[] as &[u8]).chunks_exact(1),",fallback,others,,False
+drivers/gpu/nova-core/firmware/booter.rs,417,18,drivers/gpu,u64,u32,FALSE,"Some(wpr_handle as u32),",primitive_integer,int_truncating,,False
+drivers/gpu/nova-core/firmware/booter.rs,418,18,drivers/gpu,u64,u32,FALSE,"Some((wpr_handle >> 32) as u32),",primitive_integer,int_truncating,,False
+drivers/gpu/nova-core/gsp/hal/gh100.rs,166,13,drivers/gpu,"Box<FspUnloadBundle, Kmalloc>","Box<dyn UnloadBundle, Kmalloc>",FALSE,"            KBox::new(FspUnloadBundle, GFP_KERNEL)? as KBox<dyn UnloadBundle>",fallback,others,,False
+drivers/gpu/nova-core/gsp/hal/tu102.rs,123,18,drivers/gpu,"Box<Sec2UnloadBundle, Kmalloc>","Box<dyn UnloadBundle, Kmalloc>",FALSE,        .map(|b| b as KBox<dyn UnloadBundle>),fallback,others,,False
+drivers/gpu/nova-core/gsp/hal/tu102.rs,301,18,drivers/gpu,u64,u32,FALSE,"Some(libos_handle as u32),",primitive_integer,int_truncating,,False
+drivers/gpu/nova-core/gsp/hal/tu102.rs,302,18,drivers/gpu,u64,u32,FALSE,"Some((libos_handle >> 32) as u32),",primitive_integer,int_truncating,,False
+drivers/gpu/nova-core/gsp/cmdq.rs,528,33,drivers/gpu,usize,u32,FALSE,".map(|(idx, byte)| (((idx % 8) * 8) as u32, byte))",primitive_integer,int_platform_width,usize_to_u32,False
+drivers/gpu/nova-core/gsp/cmdq.rs,531,9,drivers/gpu,u64,u32,FALSE,((sum64 >> 32) as u32) ^ (sum64 as u32),primitive_integer,int_truncating,,False
+drivers/gpu/nova-core/gsp/cmdq.rs,531,34,drivers/gpu,u64,u32,FALSE,((sum64 >> 32) as u32) ^ (sum64 as u32),primitive_integer,int_truncating,,False
+drivers/gpu/nova-core/gsp/commands.rs,110,29,drivers/gpu,usize,u32,FALSE,"Self::Command::init(Self::NUM_ENTRIES as u32, self.variable_payload_len() as u32)",primitive_integer,int_platform_width,usize_to_u32,False
+drivers/gpu/nova-core/gsp/commands.rs,110,55,drivers/gpu,usize,u32,FALSE,"Self::Command::init(Self::NUM_ENTRIES as u32, self.variable_payload_len() as u32)",primitive_integer,int_platform_width,usize_to_u32,False
+drivers/gpu/nova-core/gsp/commands.rs,134,21,drivers/gpu,usize,u32,FALSE,"(string_data_start_offset + string_data.len()) as u32,",primitive_integer,int_platform_width,usize_to_u32,False
+drivers/gpu/nova-core/gsp/fw/commands.rs,83,24,drivers/gpu,u32,u8,FALSE,"type_: bindings::REGISTRY_TABLE_ENTRY_TYPE_DWORD as u8,",ffi,ffi_int_alias,,False
+drivers/gpu/nova-core/gsp/fw/commands.rs,172,23,drivers/gpu,PowerStateLevel,u32,FALSE,"newLevel: level as u32,",fallback,enum_to_int,,False
+drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs,13,9,drivers/gpu,*const __IncompleteArrayField<T>,*const T,FALSE,        self as *const _ as *const T,pointer,ptr_reinterpret,,False
+drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs,13,9,drivers/gpu,&__IncompleteArrayField<T>,*const __IncompleteArrayField<T>,FALSE,        self as *const _ as *const T,pointer,ref_to_ptr,,False
+drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs,17,9,drivers/gpu,*mut __IncompleteArrayField<T>,*mut T,FALSE,        self as *mut _ as *mut T,pointer,ptr_reinterpret,,False
+drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs,17,9,drivers/gpu,&mut __IncompleteArrayField<T>,*mut __IncompleteArrayField<T>,FALSE,        self as *mut _ as *mut T,pointer,ref_to_ptr,,False
+drivers/gpu/nova-core/bitfield.rs,256,22,drivers/gpu,u8,u32,FALSE,"1 => ::kernel::bits::genmask_u8($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,257,22,drivers/gpu,u16,u32,FALSE,"2 => ::kernel::bits::genmask_u16($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,258,22,drivers/gpu,u32,u32,FALSE,"4 => ::kernel::bits::genmask_u32($lo..=$hi) as $storage,",primitive_integer,identity,,True
+drivers/gpu/nova-core/bitfield.rs,259,22,drivers/gpu,u64,u32,FALSE,"8 => ::kernel::bits::genmask_u64($lo..=$hi) as $storage,",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,233,38,drivers/gpu,u32,u8,FALSE,"              { |f| <$into_type>::from(f as $type) } $type $into_type => $into_type $(, $comment)?;);",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,256,22,drivers/gpu,u8,u32,FALSE,"1 => ::kernel::bits::genmask_u8($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,257,22,drivers/gpu,u16,u32,FALSE,"2 => ::kernel::bits::genmask_u16($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,258,22,drivers/gpu,u32,u32,FALSE,"4 => ::kernel::bits::genmask_u32($lo..=$hi) as $storage,",primitive_integer,identity,,True
+drivers/gpu/nova-core/bitfield.rs,259,22,drivers/gpu,u64,u32,FALSE,"8 => ::kernel::bits::genmask_u64($lo..=$hi) as $storage,",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,233,38,drivers/gpu,u32,u8,FALSE,"              { |f| <$into_type>::from(f as $type) } $type $into_type => $into_type $(, $comment)?;);",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/gsp/fw.rs,952,21,drivers/gpu,GspDmaTarget,u32,FALSE,"target: target as u32,",fallback,enum_to_int,,False
+drivers/gpu/nova-core/gsp/fw.rs,971,21,drivers/gpu,GspDmaTarget,u32,FALSE,"target: target as u32,",fallback,enum_to_int,,False
+drivers/gpu/nova-core/gsp/sequencer.rs,239,26,drivers/gpu,u64,u32,FALSE,"Some(seq.libos_dma_handle as u32),",primitive_integer,int_truncating,,False
+drivers/gpu/nova-core/gsp/sequencer.rs,240,26,drivers/gpu,u64,u32,FALSE,"Some((seq.libos_dma_handle >> 32) as u32),",primitive_integer,int_truncating,,False
+drivers/gpu/nova-core/mctp.rs,37,9,drivers/gpu,NvdmType,u8,FALSE,value as u8,fallback,enum_to_int,,False
+drivers/gpu/nova-core/bitfield.rs,256,22,drivers/gpu,u8,u32,FALSE,"1 => ::kernel::bits::genmask_u8($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,257,22,drivers/gpu,u16,u32,FALSE,"2 => ::kernel::bits::genmask_u16($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,258,22,drivers/gpu,u32,u32,FALSE,"4 => ::kernel::bits::genmask_u32($lo..=$hi) as $storage,",primitive_integer,identity,,True
+drivers/gpu/nova-core/bitfield.rs,259,22,drivers/gpu,u64,u32,FALSE,"8 => ::kernel::bits::genmask_u64($lo..=$hi) as $storage,",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,256,22,drivers/gpu,u8,u32,FALSE,"1 => ::kernel::bits::genmask_u8($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,257,22,drivers/gpu,u16,u32,FALSE,"2 => ::kernel::bits::genmask_u16($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,258,22,drivers/gpu,u32,u32,FALSE,"4 => ::kernel::bits::genmask_u32($lo..=$hi) as $storage,",primitive_integer,identity,,True
+drivers/gpu/nova-core/bitfield.rs,259,22,drivers/gpu,u64,u32,FALSE,"8 => ::kernel::bits::genmask_u64($lo..=$hi) as $storage,",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,256,22,drivers/gpu,u8,u32,FALSE,"1 => ::kernel::bits::genmask_u8($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,257,22,drivers/gpu,u16,u32,FALSE,"2 => ::kernel::bits::genmask_u16($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,258,22,drivers/gpu,u32,u32,FALSE,"4 => ::kernel::bits::genmask_u32($lo..=$hi) as $storage,",primitive_integer,identity,,True
+drivers/gpu/nova-core/bitfield.rs,259,22,drivers/gpu,u64,u32,FALSE,"8 => ::kernel::bits::genmask_u64($lo..=$hi) as $storage,",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,233,38,drivers/gpu,u32,u8,FALSE,"              { |f| <$into_type>::from(f as $type) } $type $into_type => $into_type $(, $comment)?;);",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,256,22,drivers/gpu,u8,u32,FALSE,"1 => ::kernel::bits::genmask_u8($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,257,22,drivers/gpu,u16,u32,FALSE,"2 => ::kernel::bits::genmask_u16($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,258,22,drivers/gpu,u32,u32,FALSE,"4 => ::kernel::bits::genmask_u32($lo..=$hi) as $storage,",primitive_integer,identity,,True
+drivers/gpu/nova-core/bitfield.rs,259,22,drivers/gpu,u64,u32,FALSE,"8 => ::kernel::bits::genmask_u64($lo..=$hi) as $storage,",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,233,38,drivers/gpu,u32,u8,FALSE,"              { |f| <$into_type>::from(f as $type) } $type $into_type => $into_type $(, $comment)?;);",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,256,22,drivers/gpu,u8,u32,FALSE,"1 => ::kernel::bits::genmask_u8($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,257,22,drivers/gpu,u16,u32,FALSE,"2 => ::kernel::bits::genmask_u16($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,258,22,drivers/gpu,u32,u32,FALSE,"4 => ::kernel::bits::genmask_u32($lo..=$hi) as $storage,",primitive_integer,identity,,True
+drivers/gpu/nova-core/bitfield.rs,259,22,drivers/gpu,u64,u32,FALSE,"8 => ::kernel::bits::genmask_u64($lo..=$hi) as $storage,",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,219,46,drivers/gpu,u32,u8,FALSE,              { |f| <$try_into_type>::try_from(f as $type) } $type $try_into_type =>,primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,256,22,drivers/gpu,u8,u32,FALSE,"1 => ::kernel::bits::genmask_u8($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,257,22,drivers/gpu,u16,u32,FALSE,"2 => ::kernel::bits::genmask_u16($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,258,22,drivers/gpu,u32,u32,FALSE,"4 => ::kernel::bits::genmask_u32($lo..=$hi) as $storage,",primitive_integer,identity,,True
+drivers/gpu/nova-core/bitfield.rs,259,22,drivers/gpu,u64,u32,FALSE,"8 => ::kernel::bits::genmask_u64($lo..=$hi) as $storage,",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,233,38,drivers/gpu,u32,u16,FALSE,"              { |f| <$into_type>::from(f as $type) } $type $into_type => $into_type $(, $comment)?;);",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,256,22,drivers/gpu,u8,u32,FALSE,"1 => ::kernel::bits::genmask_u8($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,257,22,drivers/gpu,u16,u32,FALSE,"2 => ::kernel::bits::genmask_u16($lo..=$hi) as $storage,",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/bitfield.rs,258,22,drivers/gpu,u32,u32,FALSE,"4 => ::kernel::bits::genmask_u32($lo..=$hi) as $storage,",primitive_integer,identity,,True
+drivers/gpu/nova-core/bitfield.rs,259,22,drivers/gpu,u64,u32,FALSE,"8 => ::kernel::bits::genmask_u64($lo..=$hi) as $storage,",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/bitfield.rs,233,38,drivers/gpu,u32,u8,FALSE,"              { |f| <$into_type>::from(f as $type) } $type $into_type => $into_type $(, $comment)?;);",primitive_integer,int_truncating,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u8,usize,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u8,usize,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u16,usize,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u16,usize,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u32,usize,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_platform_width,u32_to_usize,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u32,usize,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_platform_width,u32_to_usize,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u8,u64,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u8,u64,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u16,u64,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u16,u64,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u32,u64,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u32,u64,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u8,u32,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u8,u32,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u16,u32,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u16,u32,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u8,u16,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/num.rs,174,36,drivers/gpu,u8,u16,FALSE,"                  ::core::stringify!($from),",primitive_integer,int_widening,,True
+drivers/gpu/nova-core/regs.rs,83,18,drivers/gpu,Architecture,u32,FALSE,((arch as u32) << Self::IMPLEMENTATION_RANGE.len()),fallback,enum_to_int,,False
+drivers/gpu/nova-core/regs.rs,91,9,drivers/gpu,u32,u8,FALSE,/         ((self.into_raw() >> Self::ARCHITECTURE_RANGE.start()),primitive_integer,int_truncating,,False
+drivers/net/phy/ax88796b_rust.rs,26,28,drivers/net,u32,u16,FALSE,const BMCR_SPEED100: u16 = uapi::BMCR_SPEED100 as u16;,ffi,ffi_int_alias,,False
+drivers/net/phy/ax88796b_rust.rs,27,28,drivers/net,u32,u16,FALSE,const BMCR_FULLDPLX: u16 = uapi::BMCR_FULLDPLX as u16;,ffi,ffi_int_alias,,False
+drivers/pwm/pwm_th1520.rs,41,5,drivers/pwm,u32,usize,FALSE,(n * 0x20) as usize,primitive_integer,int_platform_width,u32_to_usize,False
+drivers/pwm/pwm_th1520.rs,65,35,drivers/pwm,i64,u64,FALSE,const NSEC_PER_SEC_U64: u64 = time::NSEC_PER_SEC as u64;,primitive_integer,int_sign_change,int_sign_to_unsign,False
+drivers/pwm/pwm_th1520.rs,71,35,drivers/pwm,i64,u64,FALSE,const NSEC_PER_SEC_U64: u64 = time::NSEC_PER_SEC as u64;,primitive_integer,int_sign_change,int_sign_to_unsign,False
+drivers/pwm/pwm_th1520.rs,116,23,drivers/pwm,usize,u64,FALSE,let rate_hz = data.clk.rate().as_hz() as u64;,primitive_integer,int_platform_width,usize_to_u64,False
+drivers/pwm/pwm_th1520.rs,147,28,drivers/pwm,u64,u32,FALSE,"period_cycles: period_cycles as u32,",primitive_integer,int_truncating,,False
+drivers/pwm/pwm_th1520.rs,148,26,drivers/pwm,u64,u32,FALSE,"duty_cycles: duty_cycles as u32,",primitive_integer,int_truncating,,False
+drivers/pwm/pwm_th1520.rs,178,23,drivers/pwm,usize,u64,FALSE,let rate_hz = data.clk.rate().as_hz() as u64;,primitive_integer,int_platform_width,usize_to_u64,False
+drivers/pwm/pwm_th1520.rs,336,22,drivers/pwm,i64,usize,FALSE,        if rate_hz > time::NSEC_PER_SEC as usize {,primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/dma.rs,335,24,kernel,i32,i128,TRUE,let wide_val = val as i128;,primitive_integer,int_widening,,False
+rust/kernel/dma.rs,339,39,kernel,u32,i128,TRUE,if wide_val < 0 || wide_val > u32::MAX as i128 {,primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/dma.rs,346,9,kernel,i128,u32,TRUE,wide_val as u32,primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/dma.rs,357,9,kernel,u32,i32,TRUE,direction as u32 as Self,primitive_integer,int_sign_change,int_unsign_to_sign,False
+rust/kernel/dma.rs,357,9,kernel,DataDirection,u32,TRUE,direction as u32 as Self,fallback,enum_to_int,,False
+rust/kernel/error.rs,517,57,kernel,isize,i32,TRUE,        return Err(unsafe { Error::from_errno_unchecked(err as crate::ffi::c_int) });,ffi,ffi_int_alias,,False
+rust/kernel/id_pool.rs,279,9,kernel,usize,u32,TRUE,self.id as u32,primitive_integer,int_platform_width,usize_to_u32,False
+rust/kernel/net/phy.rs,436,40,kernel,i32,u8,TRUE,"let ret = T::read_mmd(dev, devnum as u8, regnum)?;",primitive_integer,int_sign_change,int_sign_to_unsign,False
+rust/kernel/pci/io.rs,45,9,kernel,ConfigSpaceSize,usize,TRUE,        self as usize,fallback,enum_to_int,,False
+rust/kernel/pci/io.rs,98,69,kernel,usize,i32,TRUE,"unsafe { bindings::$read_fn(self.pdev.as_raw(), address as i32, &mut val) };",ffi,ffi_int_alias,,True
+rust/kernel/pci/io.rs,110,70,kernel,usize,i32,TRUE,"unsafe { bindings::$write_fn(self.pdev.as_raw(), address as i32, value) };",ffi,ffi_int_alias,,True
+rust/kernel/pci/io.rs,98,69,kernel,usize,i32,TRUE,"unsafe { bindings::$read_fn(self.pdev.as_raw(), address as i32, &mut val) };",ffi,ffi_int_alias,,True
+rust/kernel/pci/io.rs,110,70,kernel,usize,i32,TRUE,"unsafe { bindings::$write_fn(self.pdev.as_raw(), address as i32, value) };",ffi,ffi_int_alias,,True
+rust/kernel/pci/io.rs,98,69,kernel,usize,i32,TRUE,"unsafe { bindings::$read_fn(self.pdev.as_raw(), address as i32, &mut val) };",ffi,ffi_int_alias,,True
+rust/kernel/pci/io.rs,110,70,kernel,usize,i32,TRUE,"unsafe { bindings::$write_fn(self.pdev.as_raw(), address as i32, value) };",ffi,ffi_int_alias,,True
+rust/kernel/uaccess.rs,643,15,kernel,usize,isize,TRUE,    let len = dst.len() as isize;,primitive_integer,int_sign_change,usize_isize,False
